@@ -167,10 +167,6 @@ pytest tests/
 pytest tests/test_gillespie.py -v
 ```
 
-## License
-
-MIT License
-
 ## Acknowledgments
 
 This package is inspired by and adapted from [Lattice Microbes](https://github.com/Luthey-Schulten-Lab/Lattice_Microbes).
