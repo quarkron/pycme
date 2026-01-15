@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycme"
+version = "0.1.0"
+description = "Lightweight stochastic simulation of chemical reaction networks using the Chemical Master Equation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Ron Caspi"}
+]
+keywords = [
+    "stochastic simulation",
+    "chemical master equation",
+    "gillespie algorithm",
+    "systems biology",
+    "computational biology"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+dependencies = [
+    "numpy>=1.20",
+    "scipy>=1.7",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.3"]
+xarray = ["xarray>=0.19"]
+full = [
+    "pandas>=1.3",
+    "xarray>=0.19",
+]
+gpu = [
+    "cupy-cuda12x>=12.0",
+]
+dev = [
+    "pytest>=7.0",
+    "jupyter>=1.0",
+    "matplotlib>=3.5",
+    "pandas>=1.3",
+    "xarray>=0.19",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/pycme"
+Documentation = "https://github.com/yourusername/pycme#readme"
+Repository = "https://github.com/yourusername/pycme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pycme*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
